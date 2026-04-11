@@ -1,17 +1,18 @@
-import { expect, Locator, Page } from '@playwright/test';
+import { Page } from '@playwright/test';
 
-import { BasePage } from '../base';
 import { LoginFormComponent } from '../../components/auth/login-form';
+import { LinkElement } from '../../elements/link';
+import { BasePage } from '../base';
 
 export class LoginPage extends BasePage {
-    protected loginForm: LoginFormComponent;
-    protected readonly pageRegistrationLinkLocator: Locator;
+    protected readonly loginForm: LoginFormComponent;
+    protected readonly pageRegistrationLink: LinkElement;
 
     constructor(page: Page, url: string) {
         super(page, url);
 
         this.loginForm = new LoginFormComponent(page);
-        this.pageRegistrationLinkLocator = page.getByTestId('login-page-registration-link');
+        this.pageRegistrationLink = new LinkElement(page, 'Registration', 'login-page-registration-link');
     }
 
     async fillLoginForm(
@@ -26,11 +27,11 @@ export class LoginPage extends BasePage {
     }
 
     async goToRegistration() {
-        await this.pageRegistrationLinkLocator.click();
+        await this.pageRegistrationLink.click();
     }
 
     async checkVisible() {
         await this.loginForm.checkVisible();
-        expect(this.pageRegistrationLinkLocator).toBeVisible();
+        await this.pageRegistrationLink.checkVisible();
     }
 }

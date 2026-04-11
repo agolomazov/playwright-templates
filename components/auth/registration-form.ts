@@ -1,19 +1,22 @@
-import { expect, Locator, Page } from "@playwright/test";
+import { Page } from "@playwright/test";
+import { ButtonElement } from "../../elements/button";
+import { InputElement } from "../../elements/input";
 import { BaseComponent } from "../base";
 
 export class RegistrationForm extends BaseComponent {
-    protected readonly emailInput: Locator;
-    protected readonly userNameInput: Locator;
-    protected readonly passwordInput: Locator;
-    protected readonly submitButton: Locator;
+    protected readonly emailInput: InputElement;
+    protected readonly userNameInput: InputElement;
+    protected readonly passwordInput: InputElement;
+    protected readonly submitButton: ButtonElement;
 
     constructor(page: Page) {
         super(page);
 
-        this.emailInput = page.getByRole('textbox', { name: 'Email' });
-        this.userNameInput = page.getByRole('textbox', { name: 'Username' });
-        this.passwordInput = page.getByRole('textbox', { name: 'Password' });
-        this.submitButton = page.getByTestId('registration-page-registration-button');
+        this.emailInput = new InputElement(page, 'Email Input', 'registration-form-email-input');
+        this.userNameInput = new InputElement(page, 'Username Input', 'registration-form-username-input');
+        this.passwordInput = new InputElement(page, 'Password Input', 'registration-form-password-input');
+
+        this.submitButton = new ButtonElement(page, 'Registration Button', 'registration-page-registration-button');
     }
 
     async fillForm(
@@ -31,9 +34,9 @@ export class RegistrationForm extends BaseComponent {
     }
 
     async checkVisible() {
-        await expect(this.emailInput).toBeVisible();
-        await expect(this.userNameInput).toBeVisible();
-        await expect(this.passwordInput).toBeVisible();
-        await expect(this.submitButton).toBeVisible();
+        await this.emailInput.checkVisible();
+        await this.userNameInput.checkVisible();
+        await this.passwordInput.checkVisible();
+        await this.submitButton.checkVisible();
     }
 }
