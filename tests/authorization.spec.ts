@@ -9,6 +9,7 @@ test('Registration flow test', async ({ page }) => {
   const dashboardPage = new DashboardPage(page, 'dashboard');
 
   await registrationPage.visit();
+  await registrationPage.checkVisible();
   await registrationPage.fillRegistrationForm(
     'user.name@gmail.com',
     'username',

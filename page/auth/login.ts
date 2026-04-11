@@ -1,19 +1,16 @@
 import { expect, Locator, Page } from '@playwright/test';
 
 import { BasePage } from '../base';
+import { LoginFormComponent } from '../../components/auth/login-form';
 
 export class LoginPage extends BasePage {
-    protected readonly emailInput: Locator;
-    protected readonly passwordInput: Locator;
-    protected readonly submitButton: Locator;
+    protected loginForm: LoginFormComponent;
     protected readonly pageRegistrationLinkLocator: Locator;
 
     constructor(page: Page, url: string) {
         super(page, url);
 
-        this.emailInput = page.getByTestId('login-form-email-input').getByRole('textbox', { name: 'Email' });
-        this.passwordInput = page.getByTestId('login-form-password-input').getByRole('textbox', { name: 'Password' });
-        this.submitButton = page.getByTestId('login-page-login-button');
+        this.loginForm = new LoginFormComponent(page);
         this.pageRegistrationLinkLocator = page.getByTestId('login-page-registration-link');
     }
 
@@ -21,12 +18,11 @@ export class LoginPage extends BasePage {
         email: string,
         password: string,
     ) {
-        await this.emailInput.fill(email);
-        await this.passwordInput.fill(password);
+        await this.loginForm.fillForm(email, password);
     }
 
     async submitLoginForm() {
-        await this.submitButton.click();
+        await this.loginForm.submit();
     }
 
     async goToRegistration() {
@@ -34,9 +30,7 @@ export class LoginPage extends BasePage {
     }
 
     async checkVisible() {
-        expect(this.emailInput).toBeVisible();
-        expect(this.passwordInput).toBeVisible();
-        expect(this.submitButton).toBeVisible();
+        await this.loginForm.checkVisible();
         expect(this.pageRegistrationLinkLocator).toBeVisible();
     }
 }
