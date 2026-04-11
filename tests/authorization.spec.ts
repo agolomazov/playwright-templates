@@ -20,8 +20,8 @@ test.describe('Тесты авторизации', () => {
     await allure.suite(AllureFeature.AUTHENTICATION)
     await allure.subSuite(AllureStory.AUTHENTICATION);
     await allure.severity(Severity.BLOCKER);
-    await allure.issue('https://tracker.yandex.ru/COMMITTMS/456', 'Yandex Tracker');
-    await allure.tms('https://tms.commit.ru/cases/auth', 'TMS');
+    await allure.issue('COMMITTMS-455');
+    await allure.tms('AUTH');
 
 
     await registrationPage.visit();
@@ -59,8 +59,8 @@ test.describe('Тесты авторизации', () => {
     await allure.suite(AllureFeature.AUTHENTICATION)
     await allure.subSuite(AllureStory.AUTHENTICATION);
     await allure.severity(Severity.BLOCKER);
-    await allure.issue('https://tracker.yandex.ru/COMMITTMS/456', 'Yandex Tracker');
-    await allure.tms('https://tms.commit.ru/cases/auth', 'TMS');
+    await allure.issue('COMMITTMS-456');
+    await allure.tms('AUTH');
 
     await loginPage.visit();
     await loginPage.checkVisible();
