@@ -1,4 +1,4 @@
 export enum AllureEpic {
-    'AUTH' = 'AUTHENTICATION',
+    'AUTH' = 'Авторизация',
     'LMS' = 'LMS System'
 }

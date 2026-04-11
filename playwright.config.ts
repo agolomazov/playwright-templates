@@ -29,8 +29,10 @@ export default defineConfig({
     // baseURL: 'http://localhost:3000',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
-    baseURL: 'https://nikita-filonov.github.io'
+    baseURL: 'https://nikita-filonov.github.io',
+    video: 'on',
+    trace: 'on',
+    screenshot: 'on'
   },
 
   /* Configure projects for major browsers */

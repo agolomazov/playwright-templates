@@ -21,7 +21,7 @@ export class DashboardPage extends BasePage {
     }
 
     async checkVisible() {
-        await allure.step('Check visible Dashboard page', async () => {
+        await allure.step('Проверка видимости страницы Dashboard', async () => {
             await expect(this.appTitleLocator).toBeVisible();
 
             await expect(this.welcomeTitleLocator).toBeVisible();
@@ -33,7 +33,7 @@ export class DashboardPage extends BasePage {
     }
 
     async logout() {
-        await allure.step('Logout from account', async () => {
+        await allure.step('Выход из аккаунта', async () => {
             await this.logoutLinkLocator.click();
         })
     }

@@ -1,5 +1,5 @@
 export enum AllureFeature {
     'COURSES' = 'Courses',
     'DASHBOARD' = 'Dashboard',
-    'AUTHENTICATION' = 'Authentication'
+    'AUTHENTICATION' = 'Вход в систему'
 }

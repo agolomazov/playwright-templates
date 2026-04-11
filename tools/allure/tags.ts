@@ -1,9 +1,9 @@
 export enum AllureTag {
-    COURSES = "COURSES",
-    DASHBOARD = "DASHBOARD",
-    REGRESSION = "REGRESSION",
-    USER_LOGIN = "USER_LOGIN",
-    NAVIGATION = "NAVIGATION",
-    REGISTRATION = "REGISTRATION",
-    AUTHORIZATION = "AUTHORIZATION"
+    COURSES = "Courses",
+    DASHBOARD = "Дашборд",
+    REGRESSION = "Regression",
+    USER_LOGIN = "User-Login",
+    NAVIGATION = "Навигация",
+    REGISTRATION = "Регистрация",
+    AUTHORIZATION = "Вход пользователя"
 }

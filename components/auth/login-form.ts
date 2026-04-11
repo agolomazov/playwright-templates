@@ -22,20 +22,20 @@ export class LoginFormComponent extends BaseComponent {
         email: string,
         password: string,
     ) {
-        await allure.step('Fill login form', async () => {
+        await allure.step('Заполнение компонента Форма Входа', async () => {
             await this.emailInput.fill(email);
             await this.passwordInput.fill(password);
         });
     }
 
     async submit() {
-        await allure.step('Submit login form', async () => {
+        await allure.step('Отправка формы Входа', async () => {
             await this.submitButton.click();
         })
     }
 
     async checkVisible() {
-        await allure.step('Check visible login form', async () => {
+        await allure.step('Проверка видимости компонента Форма Входа', async () => {
             await this.emailInput.checkVisible();
             await this.passwordInput.checkVisible();
             await this.submitButton.checkVisible();

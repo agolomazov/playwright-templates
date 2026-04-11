@@ -14,13 +14,13 @@ export class InputElement extends BaseElement {
     }
 
     async fill(value: string, nth: number = 0) {
-        await allure.step(`Fill ${this.typeOf} to value "${value}"`, () => {});
+        await allure.step(`Заполняем ${this.typeOf} значение "${value}"`, () => {});
         const locator = await this.getLocator(nth);
         await locator.fill(value);
     }
 
     async checkHaveValue(value: string, nth: number = 0) {
-        await allure.step(`Checking that ${this.typeOf} "${this.name}" has a "${value}"`, () => {});
+        await allure.step(`Проверка ${this.typeOf} "${this.name}" имеет значение "${value}"`, () => {});
         const locator = await this.getLocator(nth);
         await expect(locator).toHaveValue(value);
     }

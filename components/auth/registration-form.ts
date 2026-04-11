@@ -26,7 +26,7 @@ export class RegistrationForm extends BaseComponent {
         email: string,
         password: string
     ) {
-        await allure.step('Fill registration form', async () => {
+        await allure.step('Заполнение компонента Форма Регистрации', async () => {
             await this.emailInput.fill(email);
             await this.userNameInput.fill(userName);
             await this.passwordInput.fill(password);
@@ -34,13 +34,13 @@ export class RegistrationForm extends BaseComponent {
     }
 
     async submit() {
-        await allure.step('Submit registration form', async () => {
+        await allure.step('Отправка Формы Регистрации', async () => {
             await this.submitButton.click();
         })
     }
 
     async checkVisible() {
-        await allure.step('Check visible registration form', async () => {
+        await allure.step('Проверка видимости компонентов Формы Регистрации', async () => {
             await this.emailInput.checkVisible();
             await this.userNameInput.checkVisible();
             await this.passwordInput.checkVisible();

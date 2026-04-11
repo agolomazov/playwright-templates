@@ -20,25 +20,25 @@ export class LoginPage extends BasePage {
         email: string,
         password: string,
     ) {
-        await allure.step('Fill login form', async () => {
+        await allure.step('Заполнение формы авторизации', async () => {
             await this.loginForm.fillForm(email, password);
         });
     }
 
     async submitLoginForm() {
-        await allure.step('Submitting login form', async () => {
+        await allure.step('Отправка формы авторизации', async () => {
             await this.loginForm.submit();
         }); 
     }
 
     async goToRegistration() {
-        await allure.step('Click to Registration link', async () => {
+        await allure.step('Клик по ссылке "Регистрация"', async () => {
             await this.pageRegistrationLink.click();
         })
     }
 
     async checkVisible() {
-        await allure.step('Check visible Login Page', async () => {
+        await allure.step('Проверка видимости страницы Авторизации', async () => {
             await this.loginForm.checkVisible();
             await this.pageRegistrationLink.checkVisible();
         });
