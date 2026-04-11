@@ -1,9 +1,11 @@
-import { defineConfig } from "allure";
+import { defineConfig } from 'allure';
+import { qualityGateDefaultRules } from 'allure/rules';
 
 export default defineConfig({
-  name: "Allure Report",
-  output: "./allure-report",
-  historyPath: "./history.jsonl",
+  name: 'CommitTMS',
+  output: './allure-report',
+  historyPath: './history.jsonl',
+  appendHistory: true,
   qualityGate: {
     rules: [
       {
@@ -11,66 +13,42 @@ export default defineConfig({
         fastFail: true,
       },
     ],
+    use: [...qualityGateDefaultRules],
   },
   plugins: {
-    awesome: {
+    log: {
       options: {
-        reportName: "HelloWorld",
-        singleFile: false,
-        reportLanguage: "ru",
-        open: false,
-        publish: true,
-      },
-    },
-    allure2: {
-      options: {
-        reportName: "HelloWorld",
-        singleFile: false,
-        reportLanguage: "ru",
-      },
-    },
-    classic: {
-      options: {
-        reportName: "HelloWorld",
-        singleFile: false,
-        reportLanguage: "ru",
+        groupBy: 'none',
+        filter: ({ status }) => status === 'failed' || status === 'broken',
       },
     },
     dashboard: {
       options: {
         singleFile: false,
-        reportName: "HelloWorld-Dashboard",
-        reportLanguage: "ru",
+        reportName: 'CommitTMS - Графики прохождения тестов',
+        reportLanguage: 'ru',
+        publish: true,
+        theme: 'dark',
       },
     },
-    csv: {
+    awesome: {
       options: {
-        fileName: "allure-report.csv",
-      },
-    },
-    log: {
-      options: {
-        groupBy: "none",
+        singleFile: false,
+        reportLanguage: 'ru',
+        reportName: 'CommitTMS - UI Тесты Авторизованной части',
+        groupBy: ['module', 'parentSuite', 'suite', 'subSuite'],
+        timeline: {
+          minDuration: 0,
+        },
+        publish: true,
       },
     },
   },
   variables: {
-    env_variable: "unknown",
-  },
-  environments: {
-    foo: {
-      variables: {
-        env_variable: "foo",
-        env_specific_variable: "foo",
-      },
-      matcher: ({ labels }) => labels.some(({ name, value }) => name === "env" && value === "foo"),
-    },
-    bar: {
-      variables: {
-        env_variable: "bar",
-        env_specific_variable: "bar",
-      },
-      matcher: ({ labels }) => labels.some(({ name, value }) => name === "env" && value === "bar"),
-    },
+    'App Version': '2.5.1',
+    'Test Suite': 'Regression v1.2',
+    'Launch Date': new Date().toLocaleDateString(),
+    'Build Number': '#1234',
+    Environment: 'Staging',
   },
 });

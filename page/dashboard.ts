@@ -1,4 +1,5 @@
 import { expect, Locator, Page } from '@playwright/test';
+import * as allure from 'allure-js-commons';
 
 import { BasePage } from "./base";
 
@@ -20,16 +21,20 @@ export class DashboardPage extends BasePage {
     }
 
     async checkVisible() {
-        await expect(this.appTitleLocator).toBeVisible();
+        await allure.step('Check visible Dashboard page', async () => {
+            await expect(this.appTitleLocator).toBeVisible();
 
-        await expect(this.welcomeTitleLocator).toBeVisible();
+            await expect(this.welcomeTitleLocator).toBeVisible();
 
-        await expect(this.dashboardListItemLocator).toBeVisible();
-        await expect(this.drawerListItemButtonLocator).toBeVisible();
-        await expect(this.logoutLinkLocator).toBeVisible();
+            await expect(this.dashboardListItemLocator).toBeVisible();
+            await expect(this.drawerListItemButtonLocator).toBeVisible();
+            await expect(this.logoutLinkLocator).toBeVisible();
+        });
     }
 
     async logout() {
-        await this.logoutLinkLocator.click();
+        await allure.step('Logout from account', async () => {
+            await this.logoutLinkLocator.click();
+        })
     }
 }

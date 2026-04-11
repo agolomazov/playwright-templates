@@ -1,4 +1,6 @@
 import { expect } from "@playwright/test";
+import * as allure from 'allure-js-commons';
+
 import { BaseElement } from "./base";
 
 export class ButtonElement extends BaseElement {
@@ -6,13 +8,15 @@ export class ButtonElement extends BaseElement {
         return 'button';
     }
 
-    checkEnabled(nth: number = 0) {
-        const locator = this.getLocator(nth);
+    async checkEnabled(nth: number = 0) {
+        await allure.step(`Checking that ${this.typeOf} "${this.name}" is enabled`, () => {});
+        const locator = await this.getLocator(nth);
         expect(locator).toBeEnabled();
     }
 
-    checkDisabled(nth: number = 0) {
-        const locator = this.getLocator(nth);
+    async checkDisabled(nth: number = 0) {
+        await allure.step(`Checking that ${this.typeOf} "${this.name}" is disabled`, () => {});
+        const locator = await this.getLocator(nth);
         expect(locator).toBeDisabled();
     }
 }

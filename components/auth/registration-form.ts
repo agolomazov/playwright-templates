@@ -1,4 +1,6 @@
 import { Page } from "@playwright/test";
+import * as allure from 'allure-js-commons';
+
 import { ButtonElement } from "../../elements/button";
 import { InputElement } from "../../elements/input";
 import { BaseComponent } from "../base";
@@ -24,19 +26,25 @@ export class RegistrationForm extends BaseComponent {
         email: string,
         password: string
     ) {
-        await this.emailInput.fill(email);
-        await this.userNameInput.fill(userName);
-        await this.passwordInput.fill(password);
+        await allure.step('Fill registration form', async () => {
+            await this.emailInput.fill(email);
+            await this.userNameInput.fill(userName);
+            await this.passwordInput.fill(password);
+        });
     }
 
     async submit() {
-        await this.submitButton.click();
+        await allure.step('Submit registration form', async () => {
+            await this.submitButton.click();
+        })
     }
 
     async checkVisible() {
-        await this.emailInput.checkVisible();
-        await this.userNameInput.checkVisible();
-        await this.passwordInput.checkVisible();
-        await this.submitButton.checkVisible();
+        await allure.step('Check visible registration form', async () => {
+            await this.emailInput.checkVisible();
+            await this.userNameInput.checkVisible();
+            await this.passwordInput.checkVisible();
+            await this.submitButton.checkVisible();
+        })
     }
 }

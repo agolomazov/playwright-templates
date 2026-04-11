@@ -17,6 +17,9 @@ importers:
       allure:
         specifier: ^3.4.1
         version: 3.4.1(preact@10.29.1)(typescript@6.0.2)
+      allure-js-commons:
+        specifier: ^3.7.1
+        version: 3.7.1(allure-playwright@3.7.1(@playwright/test@1.59.1))
       allure-playwright:
         specifier: ^3.7.1
         version: 3.7.1(@playwright/test@1.59.1)

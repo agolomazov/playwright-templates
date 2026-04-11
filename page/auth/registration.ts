@@ -1,4 +1,5 @@
 import { Page } from '@playwright/test';
+import * as allure from 'allure-js-commons';
 
 import { RegistrationForm } from '../../components/auth/registration-form';
 import { LinkElement } from '../../elements/link';
@@ -20,15 +21,21 @@ export class RegistrationPage extends BasePage {
         email: string,
         password: string
     ) {
-        await this.registrationForm.fillForm(userName, email, password);
+        await allure.step('Fill registration form', async () => {
+            await this.registrationForm.fillForm(userName, email, password);
+        });
     }
 
     async submitRegistrationForm() {
-        await this.registrationForm.submit();
+        await allure.step('Submitting registration form', async () => {
+            await this.registrationForm.submit();
+        })
     }
 
     async checkVisible() {
-        await this.registrationForm.checkVisible();
-        await this.pageLoginLink.checkVisible();
+        await allure.step('Check visible Registration page', async () => {
+            await this.registrationForm.checkVisible();
+            await this.pageLoginLink.checkVisible();
+        });
     }
 }

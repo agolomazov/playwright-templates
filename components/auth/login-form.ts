@@ -1,7 +1,9 @@
-import { expect, Locator, Page } from "@playwright/test";
-import { BaseComponent } from "../base";
-import { InputElement } from "../../elements/input";
+import { Page } from "@playwright/test";
+import * as allure from 'allure-js-commons';
+
 import { ButtonElement } from "../../elements/button";
+import { InputElement } from "../../elements/input";
+import { BaseComponent } from "../base";
 
 export class LoginFormComponent extends BaseComponent {
     protected readonly emailInput: InputElement;
@@ -20,17 +22,23 @@ export class LoginFormComponent extends BaseComponent {
         email: string,
         password: string,
     ) {
-        await this.emailInput.fill(email);
-        await this.passwordInput.fill(password);
+        await allure.step('Fill login form', async () => {
+            await this.emailInput.fill(email);
+            await this.passwordInput.fill(password);
+        });
     }
 
     async submit() {
-        await this.submitButton.click();
+        await allure.step('Submit login form', async () => {
+            await this.submitButton.click();
+        })
     }
 
     async checkVisible() {
-        await this.emailInput.checkVisible();
-        await this.passwordInput.checkVisible();
-        await this.submitButton.checkVisible();
+        await allure.step('Check visible login form', async () => {
+            await this.emailInput.checkVisible();
+            await this.passwordInput.checkVisible();
+            await this.submitButton.checkVisible();
+        });
     }
 }
