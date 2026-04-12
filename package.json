@@ -10,7 +10,8 @@
     "test:debug": "pnpm exec playwright test --debug",
     "codegen": "pnpm exec playwright codegen",
     "allure:generate": "allure generate",
-    "allure:open": "allure open"
+    "allure:open": "allure open",
+    "allure": "pnpm allure:generate && pnpm allure:open"
   },
   "keywords": [],
   "author": "",
