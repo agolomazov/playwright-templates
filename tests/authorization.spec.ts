@@ -69,4 +69,36 @@ test.describe('Тесты авторизации', () => {
     await registrationPage.waitLoad();
     await registrationPage.checkVisible();
   });
+
+  test('Вход обычным пользователем', async ({ registrationPage, dashboardPage, page }) => {
+    await allure.displayName('Проверка навигации по приложению');
+    await allure.description('Навигация пользователя по приложению');
+    await allure.tags(AllureTag.COURSES, AllureTag.DASHBOARD);
+    await allure.epic(AllureEpic.LMS);
+    await allure.feature(AllureFeature.DASHBOARD);
+    await allure.story(AllureStory.DASHBOARD);
+    await allure.parentSuite(AllureEpic.LMS);
+    await allure.suite(AllureFeature.DASHBOARD)
+    await allure.subSuite(AllureStory.DASHBOARD);
+    await allure.severity(Severity.BLOCKER);
+    await allure.issue('COMMITTMS-456');
+    await allure.tms('AUTH');
+
+    await registrationPage.visit();
+
+    await registrationPage.waitLoad();
+    await registrationPage.checkVisible();
+
+    await registrationPage.fillRegistrationForm(
+      'user.name@gmail.com',
+      'username',
+      'password'
+    )
+
+    await registrationPage.submitRegistrationForm();
+    
+    await dashboardPage.waitLoad();
+    await dashboardPage.checkVisible();
+    await page.pause();
+  })
 })
