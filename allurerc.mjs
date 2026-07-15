@@ -109,7 +109,7 @@ const allChartsDefaultValues = [
 ];
 
 export default defineConfig({
-  name: 'CommitTMS',
+  name: 'IT-Test',
   output: './allure-report',
   // historyPath: './history.jsonl',
   // appendHistory: true,
@@ -143,7 +143,7 @@ export default defineConfig({
       options: {
         singleFile: false,
         reportLanguage: 'ru',
-        reportName: 'CommitTMS - UI Тесты Авторизованной части',
+        reportName: 'IT-Test - UI Тесты Авторизованной части',
         groupBy: ['module', 'parentSuite', 'suite', 'subSuite'],
         timeline: {
           minDuration: 0,
